@@ -1,0 +1,20 @@
+Main repo: https://github.com/hady-mahmoud-aus/histogram_diff_parallel
+450dd1c8b70f4a38baf6a857b140896f646f6496 original serial diff
+9f854dccce44edad9171d25f2549f9d40d72fc5c intra-file diff
+55b9dc68a365f1cd48cd1f0dfd272c274bf92b25 inter-file diff
+1b2acf1d87efd6144c1cd4498ef180b5cc237fad original serial sync
+0c36150eb04055760a2bfafcf6495cc5ff68f2d2 parallel sync (only files present in that commit; M5 baseline separate)
+e51d019dfbf00af274dcfe6df4a2debbf4e13450 extended synchronization
+a12c81347da146009ae558e873e6710567c5cd53 desktop interface
+3e53bb4e9693dafc132bc3cfa18eb1f0f89adfea independent audit source-only (historical tracked executables excluded)
+6f890697789656884d8f4ef619d5950237071cca pre-cleanup submission source
+Tester: https://github.com/hady-mahmoud-aus/chatgpt_tester
+fc1ad4e58b844ef443c65f16ecf26c31c48cf535 inter-file race
+68805869b4540cbfd19c1f9a9a537ae60479bf8c initial sync validation/benchmark
+fe922ad28106502080248e6c99c003429168a1b1 extended sync benchmark
+49b9c8d50aeb69b8a6b6f802e1f9dc8960ab5302 rejected candidate benchmark
+3069c18b045f7ff8a264a5165375420aef479137 extended variant validation
+69533af749c2a00afceb7ea43a793f3845d21856 candidate race
+4e58faa35ae632f55cc2465912a6012f3dffc690 GUI validation
+0bed80fbf4af8f019c21cd1807bfadb325294a22 independent audit
+d4cd5f0a090f08c836d32138c20058f435305d74 tester prior to cleanup

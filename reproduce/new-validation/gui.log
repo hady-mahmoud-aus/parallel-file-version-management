@@ -1,0 +1,15 @@
+test_end_to_end (__main__.GUI.test_end_to_end) ... ok
+test_invalidation_errors (__main__.GUI.test_invalidation_errors) ... ok
+test_linux_browse (__main__.GUI.test_linux_browse) ... ok
+test_max_threads (__main__.GUI.test_max_threads) ... ok
+test_picker_cancel_late_result (__main__.GUI.test_picker_cancel_late_result) ... ok
+test_picker_detection (__main__.GUI.test_picker_detection) ... ok
+test_picker_timeout (__main__.GUI.test_picker_timeout) ... ok
+test_real_apply_failure (__main__.GUI.test_real_apply_failure) ... ok
+test_windows_browse_bridge (__main__.GUI.test_windows_browse_bridge) ... ok
+test_worker_and_failure (__main__.GUI.test_worker_and_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.965s
+
+OK

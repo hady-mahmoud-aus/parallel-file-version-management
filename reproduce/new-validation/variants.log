@@ -1,0 +1,12 @@
+PASS cases=51 sync_invocations=140 usage_invocations=1
+PASS stress
+PASS content
+PASS cases=51 sync_invocations=140 usage_invocations=1
+PASS stress
+PASS copy
+PASS cases=51 sync_invocations=140 usage_invocations=1
+PASS stress
+PASS verify
+PASS cases=51 sync_invocations=140 usage_invocations=1
+PASS stress
+PASS candidate

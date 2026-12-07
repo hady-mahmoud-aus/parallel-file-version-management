@@ -1,0 +1,13 @@
+Verified all 116 pre-manifest member hashes and 49 fixture/oracle checksums.
+Clean extraction: all six primary binaries and four research variants built; historical raw audit passed.
+mkdir -p bin
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -fopenmp -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/main.c -o bin/histdiff  
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/main.c -o bin/histdiff_serial  
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -fopenmp -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/batch.c -o bin/histbatch  
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/batch.c -o bin/histbatch_serial  
+cc   -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror src/sync/parsync.c -o bin/parsync  -lssl -lcrypto 
+cc   -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -fopenmp src/sync/parsync.c -o bin/parsync-omp  -lssl -lcrypto 
+cp src/sync/parsync.c build/parsync.c
+cd build && python3 ../benchmarks/build_ablations.py && python3 ../benchmarks/build_candidate.py
+for variant in content copy verify candidate; do cc   -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -fopenmp build/parsync-$variant.c -o bin/parsync-$variant  -lssl -lcrypto  || exit; done

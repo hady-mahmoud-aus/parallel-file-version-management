@@ -1,0 +1,88 @@
+make BIN=build/sanitized all CFLAGS='-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-no-pie'
+make[1]: Entering directory '/tmp/pc/submission'
+cc  -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -Wall -Wextra -Wpedantic -Werror -fopenmp -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/main.c -o build/sanitized/histdiff -no-pie 
+cc  -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -Wall -Wextra -Wpedantic -Werror -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/main.c -o build/sanitized/histdiff_serial -no-pie 
+cc  -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -Wall -Wextra -Wpedantic -Werror -fopenmp -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/batch.c -o build/sanitized/histbatch -no-pie 
+cc  -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -Wall -Wextra -Wpedantic -Werror -Isrc/diff src/diff/file.c src/diff/histogram_anchor.c src/diff/histogram_index.c src/diff/histogram_myers.c src/diff/histogram_output.c src/diff/histogram_partition.c src/diff/line_classes.c src/diff/batch.c -o build/sanitized/histbatch_serial -no-pie 
+cc   -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -Wall -Wextra -Wpedantic -Werror src/sync/parsync.c -o build/sanitized/parsync -no-pie -lssl -lcrypto 
+cc   -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -Wall -Wextra -Wpedantic -Werror -fopenmp src/sync/parsync.c -o build/sanitized/parsync-omp -no-pie -lssl -lcrypto 
+make[1]: Leaving directory '/tmp/pc/submission'
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 make BIN=build/sanitized CFLAGS='-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-no-pie' test OUT=results/sanitizer DIFF_TEST_FLAGS=--sanitizer
+make[1]: Entering directory '/tmp/pc/submission'
+python3 -m tests.baseline check --candidate build/sanitized/histdiff_serial
+PASS all_different
+PASS bulk_16384
+PASS bulk_256
+PASS bulk_4096
+PASS crlf
+PASS deletion
+PASS empty_both
+PASS empty_to_text
+PASS identical
+PASS insertion
+PASS many_repeats
+PASS multiple_hunks
+PASS newline_change
+PASS no_final_newline
+PASS one_line_replacement
+PASS reorder
+PASS repeated_alphabet_16
+PASS repeated_alphabet_4
+PASS sparse_16384
+PASS sparse_256
+PASS sparse_4096
+PASS text_to_empty
+PASS tie_ambiguity
+PASS whitespace
+24/24 cases passed
+python3 -m tests.baseline check --candidate build/sanitized/histdiff
+PASS all_different
+PASS bulk_16384
+PASS bulk_256
+PASS bulk_4096
+PASS crlf
+PASS deletion
+PASS empty_both
+PASS empty_to_text
+PASS identical
+PASS insertion
+PASS many_repeats
+PASS multiple_hunks
+PASS newline_change
+PASS no_final_newline
+PASS one_line_replacement
+PASS reorder
+PASS repeated_alphabet_16
+PASS repeated_alphabet_4
+PASS sparse_16384
+PASS sparse_256
+PASS sparse_4096
+PASS text_to_empty
+PASS tie_ambiguity
+PASS whitespace
+24/24 cases passed
+python3 -m tests.test_diff build/sanitized --sanitizer
+PASS fresh Git 72 comparisons; 12 task-positive runs
+PASS 14 batch invocations / 210 pair frames
+cd tests && python3 test_parallel_sync.py /tmp/pc/submission/build/sanitized/parsync /tmp/pc/submission/build/sanitized/parsync-omp /tmp/pc/submission/results/sanitizer/sync-test
+PASS serial 0
+PASS serial 1
+PASS static-1 0
+PASS static-1 1
+PASS static-2 0
+PASS static-2 1
+PASS static-4 0
+PASS static-4 1
+PASS static-8 0
+PASS static-8 1
+PASS dynamic-1 0
+PASS dynamic-1 1
+PASS dynamic-2 0
+PASS dynamic-2 1
+PASS dynamic-4 0
+PASS dynamic-4 1
+PASS dynamic-8 0
+PASS dynamic-8 1
+PASS direct same-root serial equivalence (27 invocations)
+PASS concurrent independent pairs
+make[1]: Leaving directory '/tmp/pc/submission'

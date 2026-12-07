@@ -1,0 +1,9 @@
+/bin/
+/build/
+/results/
+/benchmarks/_candidate_generated.py
+__pycache__/
+*.py[cod]
+*.o
+*.profraw
+.venv/

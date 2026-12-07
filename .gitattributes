@@ -1,0 +1,3 @@
+tests/fixtures/** -text
+tests/git-oracle.json -text
+src/diff/** -text

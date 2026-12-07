@@ -1,0 +1,21 @@
+cd tests && python3 test_parallel_sync.py ../bin/parsync ../bin/parsync-omp ../results/sync-test
+PASS serial 0
+PASS serial 1
+PASS static-1 0
+PASS static-1 1
+PASS static-2 0
+PASS static-2 1
+PASS static-4 0
+PASS static-4 1
+PASS static-8 0
+PASS static-8 1
+PASS dynamic-1 0
+PASS dynamic-1 1
+PASS dynamic-2 0
+PASS dynamic-2 1
+PASS dynamic-4 0
+PASS dynamic-4 1
+PASS dynamic-8 0
+PASS dynamic-8 1
+PASS direct same-root serial equivalence (27 invocations)
+PASS concurrent independent pairs
